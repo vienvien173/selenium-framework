@@ -1,6 +1,7 @@
 package tests;
 
 import framework.base.BaseTest;
+import framework.config.ConfigReader;
 import framework.pages.*;
 import org.testng.Assert;
 import org.testng.annotations.Test;
@@ -12,9 +13,12 @@ public class LoginTest extends BaseTest {
 
         LoginPage login = new LoginPage(getDriver());
 
+        String username = ConfigReader.getInstance().getAppUsername();
+        String password = ConfigReader.getInstance().getAppPassword();
+
         InventoryPage inventory = login.login(
-                "standard_user",
-                "secret_sauce"
+                username,
+                password
         );
 
         Assert.assertTrue(inventory.isLoaded());
@@ -25,8 +29,10 @@ public class LoginTest extends BaseTest {
 
         LoginPage login = new LoginPage(getDriver());
 
+        String username = ConfigReader.getInstance().getAppUsername();
+
         login.loginExpectingFailure(
-                "standard_user",
+                username,
                 "wrong"
         );
 

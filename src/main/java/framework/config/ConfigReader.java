@@ -26,6 +26,21 @@ public class ConfigReader {
         }
         return instance;
     }
+    public String getAppUsername() {
+        String username = System.getenv("APP_USERNAME");
+        if (username == null || username.isBlank()) {
+            username = getProperty("app.username");
+        }
+        return username;
+    }
+
+    public String getAppPassword() {
+        String password = System.getenv("APP_PASSWORD");
+        if (password == null || password.isBlank()) {
+            password = getProperty("app.password");
+        }
+        return password;
+    }
 
     public String getBaseUrl() {
         return props.getProperty("base.url");
@@ -49,5 +64,9 @@ public class ConfigReader {
 
     public String getScreenshotPath() {
         return props.getProperty("screenshot.path", "target/screenshots/");
+    }
+
+    public String getProperty(String key) {
+        return props.getProperty(key);
     }
 }
